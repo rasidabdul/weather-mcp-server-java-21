@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: weather
+  main:
+    banner-mode: off
+
+logging:
+  file:
+    name: /Users/abdulrasid/Claude/weathe-mcp-server-java/mcp-weather-stdio-server.log
+  pattern:
+    console:
