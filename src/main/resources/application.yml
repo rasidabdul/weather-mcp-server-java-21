@@ -3,6 +3,9 @@ spring:
     name: weather
   main:
     banner-mode: off
+  threads:
+    virtual:
+      enabled: true
 
 logging:
   file:

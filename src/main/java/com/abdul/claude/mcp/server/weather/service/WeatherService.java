@@ -85,15 +85,15 @@ public class WeatherService {
 
         var forecast = restClient.get().uri(points.properties().forecast()).retrieve().body(Forecast.class);
 
-        String forecastText = forecast.properties().periods().stream().map(p -> {
-            return String.format("""
-					%s:
-					Temperature: %s %s
-					Wind: %s %s
-					Forecast: %s
-					""", p.name(), p.temperature(), p.temperatureUnit(), p.windSpeed(), p.windDirection(),
-                    p.detailedForecast());
-        }).collect(Collectors.joining());
+        String forecastText = forecast.properties().periods().stream().map(p ->
+            String.format("""
+     %s:
+     Temperature: %s %s
+     Wind: %s %s
+     Forecast: %s
+     """, p.name(), p.temperature(), p.temperatureUnit(), p.windSpeed(), p.windDirection(),
+                    p.detailedForecast())
+        ).collect(Collectors.joining());
 
         return forecastText;
     }
@@ -111,13 +111,13 @@ public class WeatherService {
         return alert.features()
                 .stream()
                 .map(f -> String.format("""
-					Event: %s
-					Area: %s
-					Severity: %s
-					Description: %s
-					Instructions: %s
-					""", f.properties().event(), f.properties.areaDesc(), f.properties.severity(),
-                        f.properties.description(), f.properties.instruction()))
+     Event: %s
+     Area: %s
+     Severity: %s
+     Description: %s
+     Instructions: %s
+     """, f.properties().event(), f.properties().areaDesc(), f.properties().severity(),
+                        f.properties().description(), f.properties().instruction()))
                 .collect(Collectors.joining("\n"));
     }
 
